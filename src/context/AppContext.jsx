@@ -1,6 +1,5 @@
     import { createContext, useContext, useEffect, useState } from "react";
     import { useNavigate } from "react-router-dom";
-    import { dummyProducts } from "../assets/assets";
     import toast from "react-hot-toast";
     import axios from "axios";
 
@@ -14,7 +13,10 @@
         const currency = import.meta.env.VITE_CURRENCY;
 
         const formatCurrency = (amount) => {
-            return currency + ". " + amount.toLocaleString('id-ID');
+            return currency + ". " + amount.toLocaleString('id-ID', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            });
         };
 
         const navigate = useNavigate();
@@ -35,7 +37,7 @@
                 }else{
                     setIsSeller(false)
                 }
-            } catch (error) {
+            } catch {
                 setIsSeller(false)
             }
         }
@@ -51,7 +53,7 @@
                         setCartItems(data.user.cartItems)
                     }
                 }
-            } catch (error) {
+            } catch {
                 setUser(null)
             }
         }
@@ -158,10 +160,22 @@
                 updateCart()
             }
 
-        },[cartItems])
+        },[cartItems, user])
+
+        // Create Midtrans Payment
+        const createMidtransPayment = async (orderData) => {
+            const { data } = await axios.post('/api/order/midtrans', orderData);
+            return data;
+        }
+
+        // Verify Payment Status
+        const verifyPayment = async (orderId) => {
+            const { data } = await axios.post('/api/order/verify-payment', { orderId });
+            return data;
+        }
 
         const value = {navigate, user, setUser, setIsSeller, isSeller,
-            showUserLogin, setShowUserLogin, products, currency, formatCurrency, addToCart, updateCartItem, removeFromCart, cartItems, searchQuery, setSearchQuery, getCartAmount, getCartCount, axios, fetchProducts, setCartItems
+            showUserLogin, setShowUserLogin, products, currency, formatCurrency, addToCart, updateCartItem, removeFromCart, cartItems, searchQuery, setSearchQuery, getCartAmount, getCartCount, axios, fetchProducts, setCartItems, createMidtransPayment, verifyPayment
         }
 
         return <AppContext.Provider value={value}>

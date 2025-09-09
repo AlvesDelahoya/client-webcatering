@@ -56,7 +56,10 @@ const Orders = () => {
                     </div>
 
                     <p className="font-medium text-lg my-auto">
-                    {currency}{order.amount}</p>
+                    {currency}{order.amount?.toLocaleString('id-ID', {
+                        minimumFractionDigits: 0,
+                        maximumFractionDigits: 0
+                    })}</p>
 
                     <div className="flex flex-col text-sm md:text-base text-black/60">
                         <p>Method: {order.paymentType}</p>

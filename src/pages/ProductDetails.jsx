@@ -61,8 +61,14 @@ const ProductDetails = () => {
                     </div>
 
                     <div className="mt-6">
-                        <p className="text-gray-500/70 line-through"> {currency}{product.price}</p>
-                        <p className="text-2xl font-medium"> {currency}{product.offerPrice}</p>
+                        <p className="text-gray-500/70 line-through"> {currency}{product.price?.toLocaleString('id-ID', {
+                            minimumFractionDigits: 0,
+                            maximumFractionDigits: 0
+                        })}</p>
+                        <p className="text-2xl font-medium"> {currency}{product.offerPrice?.toLocaleString('id-ID', {
+                            minimumFractionDigits: 0,
+                            maximumFractionDigits: 0
+                        })}</p>
                         <span className="text-gray-500/70">(inclusive of all taxes)</span>
                     </div>
 
